@@ -1,0 +1,39 @@
+<section class="contenedor">
+  <h1>Factura Previa</h1>
+
+  <div *ngIf="items.length === 0" class="vacio">
+    <p>No hay productos para facturar.</p>
+    <a routerLink="/inventario">Ir a inventario</a>
+  </div>
+
+  <div *ngIf="items.length > 0">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of items">
+          <td>{{ item.producto.nombre }}</td>
+          <td>$ {{ item.producto.precio }}</td>
+          <td>{{ item.cantidad }}</td>
+          <td>$ {{ item.subtotal }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="resumen">
+      <p><b>Subtotal:</b> $ {{ subtotal() }}</p>
+      <p><b>IVA (15%):</b> $ {{ iva() }}</p>
+      <p><b>Total a pagar:</b> $ {{ total() }}</p>
+    </div>
+
+    <a routerLink="/carrito">Volver al carrito</a>
+  </div>
+</section>
+

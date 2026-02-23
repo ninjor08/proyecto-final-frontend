@@ -1,0 +1,14 @@
+<div class="contenedor">
+  <h2>Login</h2>
+
+  <label>Email</label>
+  <input type="email" [(ngModel)]="email" placeholder="correo@ishedar.com" />
+
+  <label>Password</label>
+  <input type="password" [(ngModel)]="password" placeholder="****" />
+
+  <button (click)="ingresar()">Ingresar</button>
+
+  <p class="mensaje" *ngIf="mensaje">{{ mensaje }}</p>
+</div>
+

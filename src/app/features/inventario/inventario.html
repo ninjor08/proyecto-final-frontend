@@ -1,0 +1,27 @@
+<section class="contenedor">
+  <div class="encabezado">
+    <h1>Inventario (Materiales y Equipos)</h1>
+    <a routerLink="/carrito" class="btn-sec">Ver carrito</a>
+  </div>
+
+  <div class="grid">
+    <article class="card" *ngFor="let p of productos">
+      <img class="img" [src]="p.imagenUrl" [alt]="p.nombre" />
+
+      <h3 class="titulo">{{ p.nombre }}</h3>
+      <p class="desc">{{ p.descripcion }}</p>
+
+      <div class="fila">
+        <span class="precio">$ {{ p.precio }}</span>
+        <span class="stock">Stock: {{ p.stock }}</span>
+      </div>
+
+      <button class="btn"
+              (click)="agregar(p)"
+              [disabled]="p.stock <= 0">
+        Agregar al carrito
+      </button>
+    </article>
+  </div>
+</section>
+

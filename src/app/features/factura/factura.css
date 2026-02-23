@@ -1,0 +1,6 @@
+.contenedor { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.tabla { width: 100%; border-collapse: collapse; margin-top: 14px; }
+.tabla th, .tabla td { border-bottom: 1px solid #e5e7eb; padding: 10px; text-align: left; }
+.resumen { margin-top: 14px; padding: 12px; border: 1px solid #e5e7eb; border-radius: 12px; }
+.vacio { border: 1px dashed #d1d5db; padding: 18px; border-radius: 12px; margin-top: 14px; }
+

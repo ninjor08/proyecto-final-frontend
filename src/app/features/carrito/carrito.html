@@ -1,0 +1,46 @@
+<section class="contenedor">
+  <h1>Carrito de Compras</h1>
+
+  <div *ngIf="items.length === 0" class="vacio">
+    <p>No tienes productos en el carrito.</p>
+    <a routerLink="/inventario">Ir a inventario</a>
+  </div>
+
+  <div *ngIf="items.length > 0">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of items">
+          <td>{{ item.producto.nombre }}</td>
+          <td>$ {{ item.producto.precio }}</td>
+          <td>{{ item.cantidad }}</td>
+          <td>$ {{ item.subtotal }}</td>
+          <td>
+            <button class="btn-del" (click)="quitar(item.producto.id)">Quitar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="resumen">
+      <p><b>Subtotal:</b> $ {{ subtotal() }}</p>
+      <p><b>IVA (15%):</b> $ {{ iva() }}</p>
+      <p><b>Total:</b> $ {{ total() }}</p>
+    </div>
+
+    <div class="acciones">
+      <button class="btn-sec" (click)="limpiar()">Vaciar carrito</button>
+      <a class="btn" routerLink="/factura">Generar factura previa</a>
+    </div>
+  </div>
+</section>
+
