@@ -4,7 +4,7 @@ import { Servicios } from '../../shared/servicios/servicios';
 @Component({
   selector: 'app-acerca',
   standalone: true,
-  imports: [Servicios],
+  imports: [],
   templateUrl: './acerca.html',
   styleUrl: './acerca.css',
 })

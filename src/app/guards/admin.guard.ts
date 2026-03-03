@@ -6,7 +6,7 @@ export const adminGuard: CanMatchFn = () => {
   const authService: AuthService = inject(AuthService);
   const router: Router = inject(Router);
 
-  if (authService.estaLogueado() && authService.obtenerRol() === 'admin') {
+  if (authService.estaLogueado() && authService.obtenerRol() === 'ROLE_ADMIN') {
     return true;
   }
 

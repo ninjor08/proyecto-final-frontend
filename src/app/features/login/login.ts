@@ -19,15 +19,17 @@ export class Login {
 
   constructor(private authService: AuthService, private router: Router) {}
 
-  ingresar(): void {
-    const ok: boolean = this.authService.login(this.email, this.password);
+ingresar(): void {
+  this.mensaje = '';
 
-    if (ok) {
-      this.router.navigateByUrl('/');
-      return;
-    }
-
-    this.mensaje = 'Credenciales incorrectas.';
-  }
+  this.authService.login(this.email, this.password).subscribe({
+    next: () => {
+      this.router.navigateByUrl('/inventario');
+    },
+    error: () => {
+      this.mensaje = 'Credenciales incorrectas.';
+    },
+  });
+}
 }
 

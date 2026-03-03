@@ -1,8 +1,9 @@
 export interface Usuario {
-  id: number;
+  id?: number;
   nombre: string;
   email: string;
-  password: string;
-  rol: 'admin' | 'cliente';
+  password?: string;
+  rol: 'ROLE_ADMIN' | 'ROLE_USER';
+  token?: string | null;
 }
 

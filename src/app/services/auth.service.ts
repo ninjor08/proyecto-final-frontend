@@ -1,51 +1,58 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, tap } from 'rxjs';
 import { Usuario } from '../models/usuario';
+
+export interface LoginResponse {
+  id: number;
+  nombre: string;
+  email: string;
+  rol: 'ROLE_ADMIN' | 'ROLE_USER';
+  token: string;
+}
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
+  private apiUrl = 'http://localhost:8080';
 
-  private usuarios: Usuario[] = [
-    { id: 1, nombre: 'Admin', email: 'admin@ishedar.com', password: '1234', rol: 'admin' },
-    { id: 2, nombre: 'Cliente', email: 'cliente@ishedar.com', password: '1234', rol: 'cliente' },
-  ];
+  constructor(private http: HttpClient) {}
 
-  login(email: string, password: string): boolean {
-    const usuarioEncontrado: Usuario | undefined = this.usuarios.find(
-      (u: Usuario) => u.email === email && u.password === password
+  login(email: string, password: string): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.apiUrl}/login`, { email, password }).pipe(
+      tap((res) => {
+        localStorage.setItem('token', res.token);
+        localStorage.setItem('rol', res.rol);
+        localStorage.setItem('usuario', JSON.stringify(res));
+      })
     );
-
-    if (usuarioEncontrado) {
-      localStorage.setItem('sesion', 'true');
-      localStorage.setItem('rol', usuarioEncontrado.rol);
-      localStorage.setItem('usuario', JSON.stringify(usuarioEncontrado));
-      return true;
-    }
-
-    return false;
   }
 
   logout(): void {
-    localStorage.removeItem('sesion');
+    localStorage.removeItem('token');
     localStorage.removeItem('rol');
     localStorage.removeItem('usuario');
   }
 
   estaLogueado(): boolean {
-    return localStorage.getItem('sesion') === 'true';
+    return !!localStorage.getItem('token');
   }
 
-  obtenerRol(): 'admin' | 'cliente' | null {
-    const rolGuardado: string | null = localStorage.getItem('rol');
-    if (rolGuardado === 'admin' || rolGuardado === 'cliente') return rolGuardado;
+  obtenerRol(): 'ROLE_ADMIN' | 'ROLE_USER' | null {
+    const rol = localStorage.getItem('rol');
+    if (rol === 'ROLE_ADMIN' || rol === 'ROLE_USER') return rol;
     return null;
   }
 
-  obtenerUsuario(): Usuario | null {
-    const data: string | null = localStorage.getItem('usuario');
+  obtenerToken(): string | null {
+    return localStorage.getItem('token');
+  }
+
+  obtenerUsuario(): LoginResponse | null {
+    const data = localStorage.getItem('usuario');
     if (!data) return null;
-    return JSON.parse(data) as Usuario;
+    return JSON.parse(data) as LoginResponse;
   }
 }
 
